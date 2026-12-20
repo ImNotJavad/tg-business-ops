@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرکز عملیات بیزینس | پنل مدیریت یکپارچه ربات</title>
+  <meta name="description" content="پنل حرفه‌ای مدیریت ربات تلگرام بیزینس، سپر ضدحذف، منشی هوشمند، رادار کلمات، CRM مخاطبان و استودیوی ماکروها">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" media="print" id="web-font-link">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tg_biz_ops_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+      window.addEventListener('load', function () {
+        var f = document.getElementById('web-font-link');
+        if (f) f.media = 'all';
+      });
+  </script>
+  <!-- APP_CSS -->
+</head>
+<body>
+  <!-- Security Lockout Screen (Zero-trust guard: Telegram Mini App Exclusive) -->
+  <div id="lock-screen" class="security-lockout" style="display: none;" role="alertdialog" aria-modal="true" aria-labelledby="lockout-title">
+    <div class="lockout-card">
+      <div style="font-size: 34px; margin-bottom: 8px;" aria-hidden="true">✈️🔒</div>
+      <h2 id="lockout-title" class="lockout-head" data-i18n="lockoutTitle">دسترسی انحصاری در مینی‌اپ تلگرام</h2>
+      <p class="lockout-body" data-i18n-html="lockoutBodyHtml">
+        این سامانه مدیریتی فقط از داخل محیط رسمی <b>مینی‌اپ تلگرام</b> قابل باز شدن است و در مرورگرهای خارج از تلگرام اجرا نمی‌شود.
+      </p>
+      <div id="unauth-user-info" class="lockout-meta mono"></div>
+      <button type="button" id="btn-lockout-close" class="btn btn-danger" style="display: none;" data-action="shell:close-tg" data-i18n="lockoutClose">بستن پنجره</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Shell (Hidden until Telegram Mini App session is cryptographically verified) -->
+  <div id="app-root" class="workspace-shell" style="display: none;">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" data-action="shell:sidebar-close"></div>
+
+    <!-- Navigation Sidebar -->
+    <aside id="app-sidebar" class="sidebar" aria-label="ناوبری اصلی">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-main">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span id="sidebar-brand-title" data-i18n="brandTitle" class="brand-name">مرکز عملیات بیزینس</span>
+            <span class="brand-meta" id="owner-name">—</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn sidebar-close-btn" data-action="shell:sidebar-close" aria-label="بستن منو">×</button>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist" aria-label="بخش‌های مدیریت">
+        <button type="button" class="nav-item active" data-view="tab-ops" aria-current="page" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span id="nav-lbl-ops" data-i18n="navOps">نمای کلی و داشبورد</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-inbox" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="nav-lbl-inbox" data-i18n="navInbox">صندوق چت زنده (Inbox)</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-archive" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v3l2 2"/></svg>
+          <span id="nav-lbl-archive" data-i18n="navArchive">جستجو و گاوصندوق</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-controls" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span id="nav-lbl-controls" data-i18n="navControls">کنترل‌های ربات و امنیت</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-secretary" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="nav-lbl-secretary" data-i18n="navSecretary">منشی هوشمند و رادار</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-ledger" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="nav-lbl-ledger" data-i18n="navLedger">مدیریت مخاطبان (CRM)</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-macros" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span id="nav-lbl-macros" data-i18n="navMacros">استودیوی ماکروها</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="tab-system" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span id="nav-lbl-system" data-i18n="navSystem">گروه آرشیو، دیتابیس و ریست</span>
+        </button>
+
+        <button type="button" id="nav-btn-owner" class="nav-item" data-view="tab-owner" style="display: none;" data-action="shell:view">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1l3 5 6 .9-4.3 4.2 1 6-5.7-3-5.7 3 1-6L3 6.9 9 6z"/></svg>
+          <span id="nav-lbl-owner" data-i18n="navOwner">کنترل جامع مالک</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-panic-box">
+          <div class="sidebar-panic-row">
+            <span id="lbl-sidebar-panic" data-i18n="panicLabel" class="sidebar-panic-label">حالت اضطراری</span>
+            <span id="sidebar-panic-state" class="status-text status-ok">عادی</span>
+          </div>
+          <button type="button" id="btn-sidebar-panic" class="btn btn-outline-danger btn-full" data-action="ctrl:panic">
+            فعال‌سازی حالت اضطراری
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="workspace-main">
+      <!-- Clean 3-Zone Top Header -->
+      <header class="topbar">
+        <div class="topbar-zone-start">
+          <button type="button" class="icon-btn mobile-menu-btn" data-action="shell:sidebar-toggle" aria-label="باز کردن منو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb-wrap">
+            <span id="topbar-root-name" data-i18n="brandTitle" class="breadcrumb-root">مرکز عملیات بیزینس</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <h1 id="header-main-title" class="page-heading">نمای کلی و داشبورد</h1>
+          </div>
+        </div>
+
+        <div id="panic-topbar-banner" class="panic-inline-alert" style="display: none;" role="status">
+          <span id="lbl-panic-active-banner" data-i18n="panicBanner">حالت اضطراری فعال است</span>
+          <button type="button" class="btn-link-danger" data-action="ctrl:panic" id="btn-panic-resolve-top" data-i18n="panicResolve">خروج از اضطرار</button>
+        </div>
+
+        <div class="topbar-zone-end">
+          <button type="button" id="btn-command-palette" class="btn btn-subtle" data-action="shell:palette-open" aria-label="جستجوی سریع (Ctrl+K)" title="Ctrl+K">
+            <span data-i18n="btnCommandPalette">⌘ جستجوی سریع</span>
+          </button>
+          <button type="button" id="btn-theme-toggle" class="btn btn-subtle" data-action="shell:theme" aria-label="تغییر تم رنگی">
+            <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span class="theme-toggle-text" id="theme-toggle-lbl">حالت روشن</span>
+          </button>
+          <button type="button" id="btn-lang-toggle" class="btn btn-subtle" data-action="shell:lang" aria-label="تغییر زبان">English</button>
+          <button type="button" class="btn btn-primary" id="btn-refresh-top" data-action="shell:refresh">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span id="lbl-refresh-btn" data-i18n="refresh">تازه‌سازی</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content-viewport">
+        <!-- ============================================== -->
+        <!-- VIEW 1: OVERVIEW & QUICK BOT SWITCHBOARD       -->
+        <!-- ============================================== -->
+        <section id="tab-ops" class="tab-pane active">
+          <!-- KPI Strip (Full-Width 4-Column Row) -->
+          <div class="kpi-grid">
+            <div class="kpi-cell">
+              <span class="kpi-label" id="lbl-hero-messages" data-i18n="heroMessages">کل پیام‌های بایگانی‌شده</span>
+              <div class="kpi-value mono" id="hero-messages">...</div>
+              <div class="kpi-meta" id="hero-messages-meta">ویرایش: <span id="hero-edits" class="mono">0</span> · حذف: <span id="hero-deleted" class="mono">0</span></div>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label" id="lbl-hero-customers" data-i18n="heroCustomers">مخاطبان ثبت‌شده</span>
+              <div class="kpi-value mono" id="hero-customers">...</div>
+              <div class="kpi-meta" id="hero-customers-meta">حساب‌های VIP: <span id="hero-vip-count" class="mono">0</span></div>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-label" id="lbl-hero-files" data-i18n="heroFiles">رسانه‌های ذخیره‌شده</span>
+              <div class="kpi-value mono" id="hero-files">...</div>
+              <div class="kpi-meta" id="hero-storage-meta">حجم مصرفی: <span id="hero-storage" class="mono">0 B</span></div>
+            </div>
+            <div class="kpi-cell kpi-clickable" id="kpi-conn-card" data-action="shell:owner-section" data-section="connections" data-i18n-title="kpiConnTitle" title="مدیریت جزئیات اتصالات بیزینس">
+              <span class="kpi-label" id="lbl-gauge-conn" data-i18n="gaugeConn">اکانت‌های بیزینس متصل</span>
+              <div class="kpi-value" id="val-conn">...</div>
+              <div class="kpi-meta" id="cell-group-status">سوپرگروه آرشیو: ...</div>
+            </div>
+          </div>
+
+          <!-- Interactive Analytics Dashboard -->
+          <div id="ops-charts-mount"></div>
+
+          <!-- Pack F: 24h Tehran Activity Heatmap + Leaderboards + Security Threat Center -->
+          <div class="surface-panel" id="ops-heatmap-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="heatmapTitle">🔥 نقشه حرارتی ساعات فعالیت (۲۴ ساعته تهران)</h2>
+                <p class="panel-sub" id="ops-heatmap-sub" data-i18n="heatmapSub">توزیع ساعتی پیام‌های ۳۰ روز اخیر برای تنظیم بهینه شیفت منشی</p>
+              </div>
+              <span id="ops-heatmap-peak" class="mini-badge vip" data-i18n="heatmapPeakInit">ساعت اوج: --</span>
+            </div>
+            <div id="ops-heatmap-24h" class="heatmap-24h">
+              <div class="empty-inline" data-i18n="loadingHeatmap">در حال محاسبه ساعات فعالیت...</div>
+            </div>
+          </div>
+
+          <div class="grid-two-col" id="ops-insights-grid">
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" data-i18n="lbTitle">🏆 مخاطبان برتر و بیشترین حذف</h2>
+                  <p class="panel-sub" data-i18n="lbSub">کلیک روی هر مخاطب پرونده کامل او را باز می‌کند</p>
+                </div>
+                <div class="segmented-bar" id="seg-ops-lb">
+                  <button type="button" class="seg-btn active" data-val="active" data-action="ops:lb-mode">فعال‌ترین‌ها</button>
+                  <button type="button" class="seg-btn" data-val="deleters" data-action="ops:lb-mode">بیشترین حذف</button>
+                </div>
+              </div>
+              <div id="ops-leaderboard-list" class="leaderboard-list">
+                <div class="empty-inline" data-i18n="loading">در حال بارگذاری...</div>
+              </div>
+            </div>
+
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" data-i18n="threatTitle">🛡️ مرکز رصد تهدیدات و هشدارهای امنیتی</h2>
+                  <p class="panel-sub" data-i18n="threatSub">آخرین رویدادهای سپر ضدحذف، رادار اسپم و لینک‌های مشکوک</p>
+                </div>
+              </div>
+              <div id="ops-threat-feed" class="leaderboard-list">
+                <div class="empty-inline" data-i18n="threatEmpty">رویداد امنیتی اخیری ثبت نشده است</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace: Quick Switchboard + Live Activity -->
+          <div class="grid-two-col">
+            <!-- Quick Bot Power Switchboard -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="lbl-quick-switch-title" data-i18n="quickSwitchTitle">کنترل سریع ماژول‌های ربات</h2>
+                  <p class="panel-sub" id="lbl-quick-switch-sub" data-i18n="quickSwitchSub">روشن و خاموش کردن مستقیم قابلیت‌های اصلی ربات از همین صفحه</p>
+                </div>
+                <button type="button" class="btn btn-subtle" data-action="shell:view" data-view="tab-controls" id="btn-all-controls" data-i18n="allControls">تنظیمات کامل</button>
+              </div>
+              <div class="switch-list">
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-qs-antiwipe" data-i18n="qsAntiwipe">سپر ضدحذف رگباری</div>
+                    <div class="switch-desc" id="qs-antiwipe-meta">پایش حذف‌های انبوه · آستانه ۵ پیام در ۶۰ ثانیه</div>
+                  </div>
+                  <div class="switch-control">
+                    <span id="qs-antiwipe-state" class="status-text">...</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qs-toggle-antiwipe" aria-label="سپر ضدحذف رگباری" data-change="ops:quick-toggle" data-prop="antiWipeEnabled">
+                      <span class="toggle-track"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-qs-secretary" data-i18n="qsSecretary">منشی پاسخگوی خودکار</div>
+                    <div class="switch-desc" id="qs-secretary-meta">پاسخ هوشمند بر اساس شیفت کاری تهران</div>
+                  </div>
+                  <div class="switch-control">
+                    <span id="qs-secretary-state" class="status-text">...</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qs-toggle-secretary" aria-label="منشی پاسخگوی خودکار" data-change="ops:quick-toggle" data-prop="secretaryEnabled">
+                      <span class="toggle-track"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-qs-vault" data-i18n="qsVault">شکار خودکار رسانه‌های زماندار</div>
+                    <div class="switch-desc" id="lbl-qs-vault-desc" data-i18n="qsVaultDesc">پیش‌ذخیره فوری عکس، ویدیو و ویس یک‌بارمصرف در گاوصندوق</div>
+                  </div>
+                  <div class="switch-control">
+                    <span id="qs-vault-state" class="status-text">...</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qs-toggle-vault" aria-label="شکار خودکار رسانه‌های زماندار" data-change="ops:quick-toggle" data-prop="autoVaultAllTimed">
+                      <span class="toggle-track"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-qs-reactions" data-i18n="qsReactions">ثبت ری‌اکشن‌ها و واکنش‌ها</div>
+                    <div class="switch-desc" id="lbl-qs-reactions-desc" data-i18n="qsReactionsDesc">لاگ خودکار واکنش‌های مشتریان در سوپرگروه آرشیو</div>
+                  </div>
+                  <div class="switch-control">
+                    <span id="qs-reactions-state" class="status-text">...</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qs-toggle-reactions" aria-label="ثبت ری‌اکشن‌ها" data-change="ops:quick-toggle" data-prop="reactionLoggerEnabled">
+                      <span class="toggle-track"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-qs-radar" data-i18n="qsRadar">رادار کلمات دیده‌بان و تهدیدات</div>
+                    <div class="switch-desc" id="qs-radar-meta">پایش بلادرنگ واژگان حساس در پیام‌های ورودی</div>
+                  </div>
+                  <div class="switch-control">
+                    <span id="qs-radar-state" class="status-text">...</span>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="qs-toggle-radar" aria-label="رادار تهدیدات" data-change="ops:quick-toggle" data-prop="threatRadarEnabled">
+                      <span class="toggle-track"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Event Stream Panel -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="lbl-console-title" data-i18n="consoleTitle">رویدادها و فعالیت‌های اخیر</h2>
+                  <p class="panel-sub" id="lbl-console-sub" data-i18n="consoleSub">ثبت لحظه‌ای عملیات ربات، امنیت و پنل وب</p>
+                </div>
+                <div class="crm-row-actions">
+                  <button type="button" class="btn btn-subtle btn-sm" id="btn-view-all-logs" style="display: none;" data-action="shell:owner-section" data-section="logs" data-i18n="btnViewAllLogs">مشاهده همه لاگ‌ها</button>
+                  <button type="button" class="btn btn-subtle" data-action="ops:clear-logs" id="btn-clear-logs-ops" data-i18n="clearLogs">پاکسازی لاگ</button>
+                </div>
+              </div>
+              <div id="console-stream" class="event-stream">
+                <div class="empty-inline" data-i18n="loadingEvents">در حال بارگذاری رویدادها...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Reminders & Queues Strip (when pending items exist) -->
+          <div id="ops-reminders-panel" class="surface-panel" style="display: none;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="lbl-ops-rem-title" data-i18n="opsRemTitle">یادآورهای پیش‌رو و صف‌های فعال</h2>
+                <p class="panel-sub" id="ops-rem-sub" data-i18n="opsRemSub">پیگیری‌های در انتظار و عملیات‌های زمان‌دار</p>
+              </div>
+              <button type="button" class="btn btn-subtle btn-sm" id="btn-ops-open-queues" style="display: none;" data-action="shell:owner-section" data-section="queues" data-i18n="btnOpsOpenQueues">مدیریت کامل صف‌ها</button>
+            </div>
+            <div id="ops-reminders-list" class="event-stream"></div>
+          </div>
+
+          <!-- Quick Bot Shortcuts Strip (Mirrors Telegram Bot Main Panel Buttons) -->
+          <div class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="lbl-shortcuts-title" data-i18n="shortcutsTitle">دسترسی مستقیم به ابزارهای ربات</h2>
+                <p class="panel-sub" id="lbl-shortcuts-sub" data-i18n="shortcutsSub">تمامی کلیدهای عملیاتی ربات تلگرام به صورت یکجا و قابل اجرا در وب</p>
+              </div>
+            </div>
+            <div class="action-grid">
+              <button type="button" class="action-tile" data-action="ops:quick-action" data-op="healthCheck">
+                <span class="action-tile-title" id="lbl-act-health" data-i18n="actHealth">تست سلامت سامانه</span>
+                <span class="action-tile-desc" id="lbl-act-health-desc" data-i18n="actHealthDesc">بررسی اتصال، دیتابیس و ۸ تاپیک</span>
+              </button>
+              <button type="button" class="action-tile" data-action="ops:quick-action" data-op="execBriefing">
+                <span class="action-tile-title" id="lbl-act-briefing" data-i18n="actBriefing">گزارش تحلیلی مدیریتی</span>
+                <span class="action-tile-desc" id="lbl-act-briefing-desc" data-i18n="actBriefingDesc">خلاصه جامع آمار پیام‌ها و مخاطبان</span>
+              </button>
+              <button type="button" class="action-tile" data-action="sys:group-op" data-sub="boost">
+                <span class="action-tile-title" id="lbl-act-boost" data-i18n="actBoost">بوست و بهینه‌سازی سامانه</span>
+                <span class="action-tile-desc" id="lbl-act-boost-desc" data-i18n="actBoostDesc">تازه‌سازی کش و پاکسازی صف حذف</span>
+              </button>
+              <button type="button" class="action-tile" data-action="ops:export-backup">
+                <span class="action-tile-title" id="lbl-act-backup" data-i18n="actBackup">دریافت نسخه پشتیبان</span>
+                <span class="action-tile-desc" id="lbl-act-backup-desc" data-i18n="actBackupDesc">دانلود کامل تنظیمات و داده‌ها (JSON)</span>
+              </button>
+              <button type="button" class="action-tile" data-action="ops:cleanup">
+                <span class="action-tile-title" id="lbl-act-cleanup" data-i18n="actCleanup">اجرای پاکسازی دستی</span>
+                <span class="action-tile-desc" id="lbl-act-cleanup-desc" data-i18n="actCleanupDesc">حذف پیام‌های منقضی طبق دوره ماندگاری</span>
+              </button>
+              <button type="button" class="action-tile" data-action="shell:view" data-view="tab-system">
+                <span class="action-tile-title" id="lbl-act-reset" data-i18n="actReset">مرکز ریست و بازنشانی</span>
+                <span class="action-tile-desc" id="lbl-act-reset-desc" data-i18n="actResetDesc">ریست تفکیکی با تایید دومرحله‌ای</span>
+              </button>
+            </div>
+            <div id="ops-action-output" class="action-output-box" style="display: none;"></div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 1A: LIVE SPLIT-PANE CHAT INBOX (PACK A)   -->
+        <!-- ============================================== -->
+        <section id="tab-inbox" class="tab-pane">
+          <div id="inbox-shell" class="inbox-shell">
+            <aside class="inbox-sidebar">
+              <div class="inbox-sidebar-head">
+                <div class="search-wrap">
+                  <svg class="search-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="inbox-search-input" class="input-field search-input" data-i18n-ph="inboxSearchPh" placeholder="جستجوی مخاطب در گفتگوها..." data-input="inbox:search">
+                </div>
+                <div class="inbox-filter-pills" id="inbox-filter-pills">
+                  <button type="button" class="inbox-pill active" data-val="all" data-action="inbox:filter" data-i18n="inboxAll">همه</button>
+                  <button type="button" class="inbox-pill" data-val="vip" data-action="inbox:filter" data-i18n="inboxVip">⭐ VIP</button>
+                  <button type="button" class="inbox-pill" data-val="deleted" data-action="inbox:filter" data-i18n="inboxDel">🗑 دارای حذف</button>
+                  <button type="button" class="inbox-pill" data-val="edited" data-action="inbox:filter" data-i18n="inboxEdit">✏️ ویرایش</button>
+                  <button type="button" class="inbox-pill" data-val="reminders" data-action="inbox:filter" data-i18n="inboxRem">⏰ یادآور</button>
+                </div>
+              </div>
+              <div id="inbox-threads-list" class="inbox-threads-list">
+                <div class="empty-inline" data-i18n="loadingThreads">در حال بارگذاری گفتگوها...</div>
+              </div>
+            </aside>
+
+            <div class="inbox-chat-pane">
+              <div class="inbox-chat-head" id="inbox-chat-head">
+                <div class="inbox-chat-who">
+                  <button type="button" class="btn btn-subtle btn-xs inbox-back-btn" data-action="inbox:mobile-back" data-i18n="inboxBack">← گفتگوها</button>
+                  <div style="min-width: 0;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                      <span id="inbox-active-name" style="font-weight: 700;" data-i18n="inboxSelectPrompt">یک گفتگو را انتخاب کنید</span>
+                      <span id="inbox-live-indicator" class="inbox-live-pill" style="display: none;">
+                        <span class="inbox-live-dot"></span>
+                        <span data-i18n="inboxLiveBadge">زنده</span>
+                      </span>
+                    </div>
+                    <div id="inbox-active-meta" class="muted-meta" style="font-size: 12px;" data-i18n="inboxSelectSub">از ستون گفتگوها روی هر مخاطب کلیک کنید</div>
+                  </div>
+                </div>
+                <div class="crm-row-actions" id="inbox-chat-actions" style="display: none;">
+                  <select id="inbox-stage-select" class="select-field" style="width: auto; padding: 3px 8px; font-size: 11.5px; min-height: 28px;" data-change="inbox:set-stage">
+                    <option value="new">مخاطب جدید</option>
+                    <option value="active">در حال مذاکره</option>
+                    <option value="pending_payment">در انتظار پرداخت</option>
+                    <option value="followup">نیازمند پیگیری</option>
+                    <option value="closed">بسته‌شده</option>
+                  </select>
+                  <button type="button" class="btn btn-subtle btn-xs" id="btn-inbox-vip" data-action="inbox:toggle-vip">⭐ VIP</button>
+                  <button type="button" class="btn btn-subtle btn-xs" id="btn-inbox-mute" data-action="inbox:toggle-mute">🔕</button>
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="inbox:quick-rem1h" data-i18n="inboxRem1h">⏰ +۱س</button>
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="inbox:open-dossier" data-i18n="inboxOpenDossier">📋 پرونده کامل</button>
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="inbox:refresh-chat">🔄</button>
+                </div>
+              </div>
+
+              <div class="inbox-subbar" id="inbox-subbar" style="display: none;">
+                <div class="segmented-bar" id="seg-inbox-msg-filter">
+                  <button type="button" class="seg-btn active" data-val="all" data-action="inbox:msg-filter">همه پیام‌ها</button>
+                  <button type="button" class="seg-btn" data-val="deleted" data-action="inbox:msg-filter">🗑 حذف‌شده</button>
+                  <button type="button" class="seg-btn" data-val="edited" data-action="inbox:msg-filter">✏️ ویرایش‌شده</button>
+                  <button type="button" class="seg-btn" data-val="media" data-action="inbox:msg-filter">📎 رسانه‌ها</button>
+                </div>
+                <input type="text" id="inbox-inchat-search" class="input-field inbox-inchat-search" data-i18n-ph="inboxInChatSearchPh" placeholder="جستجو در این گفتگو..." data-input="inbox:inchat-search">
+              </div>
+
+              <div class="inbox-stream-wrap">
+                <div id="inbox-chat-stream" class="inbox-chat-stream">
+                  <div class="empty-inline" data-i18n="inboxEmptyBody">برای مشاهده حباب‌های گفتگو، سابقه ویرایش‌ها، پیام‌های حذف‌شده و ارسال پاسخ مستقیم، یک مخاطب را انتخاب کنید.</div>
+                </div>
+                <button type="button" id="inbox-new-jump" class="inbox-jump-pill" style="display: none;" data-action="inbox:jump-bottom" data-i18n="inboxNewJump">⬇️ پیام جدید</button>
+              </div>
+
+              <div class="inbox-composer" id="inbox-composer" style="display: none;">
+                <div class="inbox-composer-tools">
+                  <select id="inbox-macro-picker" class="select-field" style="flex: 1 1 170px; padding: 5px 8px; font-size: 12.5px;" aria-label="درج سریع ماکرو" data-change="inbox:pick-macro">
+                    <option value="">⚡️ درج سریع ماکرو...</option>
+                  </select>
+                  <button type="button" id="btn-inbox-send-macro" class="btn btn-subtle btn-xs" style="display: none;" data-action="inbox:send-macro" data-i18n="inboxSendMacroNow">🚀 ارسال ماکرو</button>
+                  <select id="inbox-ttl-select" class="select-field" style="flex: 0 1 135px; padding: 5px 8px; font-size: 12.5px;" aria-label="تایمر خودتخریب">
+                    <option value="0">ارسال عادی</option>
+                    <option value="10">⏳ ۱۰ ثانیه</option>
+                    <option value="30">⏳ ۳۰ ثانیه</option>
+                    <option value="60">⏳ ۱ دقیقه</option>
+                    <option value="300">⏳ ۵ دقیقه</option>
+                  </select>
+                </div>
+                <div class="inbox-composer-row">
+                  <textarea id="inbox-reply-input" class="textarea-field inbox-textarea" rows="1" data-i18n-ph="inboxReplyPh" placeholder="پیام خود را بنویسید (Enter ارسال · Shift+Enter خط جدید)..." data-keydown="inbox:composer-key" data-input="inbox:composer-input"></textarea>
+                  <button type="button" id="btn-inbox-send" class="btn btn-primary" data-action="inbox:send" data-i18n="inboxSendBtn">ارسال</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 1B: GLOBAL ARCHIVE SEARCH & TIMED VAULT   -->
+        <!-- ============================================== -->
+        <section id="tab-archive" class="tab-pane">
+          <div class="surface-panel">
+            <div class="panel-header archive-mode-header">
+              <div>
+                <h2 class="panel-title" id="lbl-archive-main-title" data-i18n="archiveMainTitle">جستجوی سراسری آرشیو و گاوصندوق زمان‌دار</h2>
+                <p class="panel-sub" id="lbl-archive-main-sub" data-i18n="archiveMainSub">جستجوی فوری در تمام پیام‌های بایگانی، ویرایش‌شده، حذف‌شده و رسانه‌های یک‌بارمصرف</p>
+              </div>
+              <div class="segmented-bar" id="seg-archive-mode">
+                <button type="button" class="seg-btn active" data-val="search" id="btn-mode-archive-search" data-action="archive:submode">جستجوی آرشیو</button>
+                <button type="button" class="seg-btn" data-val="vault" id="btn-mode-archive-vault" data-action="archive:submode">گاوصندوق زمان‌دار</button>
+              </div>
+            </div>
+
+            <!-- SUB-PANE 1: GLOBAL ARCHIVE SEARCH -->
+            <div id="archive-search-pane">
+              <div class="archive-toolbar">
+                <div class="search-wrap">
+                  <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="archive-search-input" data-i18n-ph="archiveSearchPh" class="input-field search-input" placeholder="جستجو در متن پیام‌ها، کپشن‌ها، نام فایل یا مخاطب..." data-input="archive:search-input">
+                  <button type="button" class="search-clear-btn" data-action="archive:search-reset" aria-label="پاک کردن جستجو">×</button>
+                </div>
+                <div class="archive-filters-row">
+                  <div class="segmented-bar" id="seg-archive-status">
+                    <button type="button" class="seg-btn active" data-val="all" data-action="archive:status">همه</button>
+                    <button type="button" class="seg-btn" data-val="deleted" data-action="archive:status">حذف‌شده</button>
+                    <button type="button" class="seg-btn" data-val="edited" data-action="archive:status">ویرایش‌شده</button>
+                    <button type="button" class="seg-btn" data-val="timed" data-action="archive:status">زمان‌دار</button>
+                  </div>
+                  <select id="archive-media-select" class="select-field archive-filter-select" aria-label="فیلتر نوع رسانه" data-change="archive:search-change">
+                    <option value="all">همه نوع پیام</option>
+                    <option value="text">متن</option>
+                    <option value="photo">تصویر</option>
+                    <option value="video">ویدیو</option>
+                    <option value="voice">ویس</option>
+                    <option value="video_note">ویدیو نوت</option>
+                    <option value="document">سند و فایل</option>
+                  </select>
+                  <select id="archive-customer-select" class="select-field archive-filter-select" aria-label="فیلتر مخاطب" data-change="archive:search-change">
+                    <option value="">همه مخاطبان</option>
+                  </select>
+                  <input type="date" id="archive-from-date" class="select-field archive-filter-select" aria-label="از تاریخ" data-change="archive:search-change">
+                  <input type="date" id="archive-to-date" class="select-field archive-filter-select" aria-label="تا تاریخ" data-change="archive:search-change">
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="archive:date-reset" aria-label="پاک کردن بازه تاریخ" data-i18n="btnResetDate">✕ تاریخ</button>
+                </div>
+              </div>
+              <div class="archive-summary-bar">
+                <span id="archive-search-summary" class="muted-meta" data-i18n="loadingArchive">در حال بارگذاری آرشیو...</span>
+                <div class="crm-row-actions">
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="archive:export" data-fmt="html" data-i18n="btnExportHtmlArch">📄 خروجی HTML</button>
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="archive:export" data-fmt="csv">📊 CSV</button>
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="archive:export" data-fmt="json">{ } JSON</button>
+                </div>
+              </div>
+              <div id="archive-search-results" class="archive-results-list">
+                <div class="empty-inline" data-i18n="loadingArchive">در حال بارگذاری آرشیو پیام‌ها...</div>
+              </div>
+              <div id="archive-pagination" class="pagination-bar" style="display: none;">
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-archive-prev" data-action="archive:page" data-delta="-1" data-i18n="btnPrev">قبلی</button>
+                <span id="archive-page-status" class="muted-meta">1 / 1</span>
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-archive-next" data-action="archive:page" data-delta="1" data-i18n="btnNext">بعدی</button>
+              </div>
+            </div>
+
+            <!-- SUB-PANE 2: TIMED MEDIA VAULT GALLERY -->
+            <div id="archive-vault-pane" style="display: none;">
+              <div class="vault-metrics-strip">
+                <div class="vault-metric-cell">
+                  <span class="kpi-label" id="lbl-vault-total" data-i18n="vaultTotal">کل رسانه‌های شکارشده</span>
+                  <div class="vault-metric-val mono" id="vault-stat-total">0</div>
+                  <div class="kpi-meta mono" dir="ltr" id="vault-stat-size">0 B</div>
+                </div>
+                <div class="vault-metric-cell">
+                  <span class="kpi-label" id="lbl-vault-photo" data-i18n="vaultPhoto">تصاویر زمان‌دار</span>
+                  <div class="vault-metric-val mono" id="vault-stat-photo">0</div>
+                </div>
+                <div class="vault-metric-cell">
+                  <span class="kpi-label" id="lbl-vault-video" data-i18n="vaultVideo">ویدیوهای زمان‌دار</span>
+                  <div class="vault-metric-val mono" id="vault-stat-video">0</div>
+                </div>
+                <div class="vault-metric-cell">
+                  <span class="kpi-label" id="lbl-vault-voice" data-i18n="vaultVoice">ویس و ویدیو نوت</span>
+                  <div class="vault-metric-val mono" id="vault-stat-voice">0</div>
+                </div>
+              </div>
+
+              <div class="archive-toolbar">
+                <div class="search-wrap">
+                  <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="vault-search-input" data-i18n-ph="vaultSearchPh" class="input-field search-input" placeholder="جستجو در کپشن، نام فایل یا مخاطب..." data-input="archive:vault-input">
+                  <button type="button" class="search-clear-btn" data-action="archive:vault-reset" aria-label="پاک کردن جستجو">×</button>
+                </div>
+                <div class="segmented-bar" id="seg-vault-media">
+                  <button type="button" class="seg-btn active" data-val="all" data-action="archive:vault-media">همه</button>
+                  <button type="button" class="seg-btn" data-val="photo" data-action="archive:vault-media">تصویر</button>
+                  <button type="button" class="seg-btn" data-val="video" data-action="archive:vault-media">ویدیو</button>
+                  <button type="button" class="seg-btn" data-val="voice" data-action="archive:vault-media">ویس</button>
+                  <button type="button" class="seg-btn" data-val="video_note" data-action="archive:vault-media">ویدیو نوت</button>
+                </div>
+                <div class="archive-filters-row">
+                  <select id="vault-customer-select" class="select-field archive-filter-select" aria-label="فیلتر مخاطب گاوصندوق" data-change="archive:vault-change">
+                    <option value="">همه مخاطبان</option>
+                  </select>
+                  <input type="date" id="vault-from-date" class="select-field archive-filter-select" aria-label="از تاریخ" data-change="archive:vault-change">
+                  <input type="date" id="vault-to-date" class="select-field archive-filter-select" aria-label="تا تاریخ" data-change="archive:vault-change">
+                  <button type="button" class="btn btn-subtle btn-xs" data-action="archive:vault-date-reset" aria-label="پاک کردن بازه تاریخ" data-i18n="btnResetDate">✕ تاریخ</button>
+                </div>
+              </div>
+
+              <div id="vault-gallery-grid" class="vault-grid">
+                <div class="empty-inline" data-i18n="loadingVault">در حال بارگذاری گاوصندوق...</div>
+              </div>
+              <div id="vault-pagination" class="pagination-bar" style="display: none;">
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-vault-prev" data-action="archive:vault-page" data-delta="-1" data-i18n="btnPrev">قبلی</button>
+                <span id="vault-page-status" class="muted-meta">1 / 1</span>
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-vault-next" data-action="archive:vault-page" data-delta="1" data-i18n="btnNext">بعدی</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 2: FULL BOT CONTROLS & SECURITY           -->
+        <!-- ============================================== -->
+        <section id="tab-controls" class="tab-pane">
+          <!-- One-Click Operational Presets -->
+          <div class="surface-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="lbl-presets-title" data-i18n="presetsTitle">پروفایل‌های آماده عملیاتی (یک‌کلیکی)</h2>
+                <p class="panel-sub" id="lbl-presets-sub" data-i18n="presetsSub">اعمال هم‌زمان تنظیمات سپرها، منشی هوشمند و حالت اعلان‌ها با یک کلیک</p>
+              </div>
+            </div>
+            <div class="presets-grid">
+              <button type="button" class="preset-tile" id="btn-preset-normal" data-action="ctrl:preset" data-preset="normal">
+                <span class="preset-tile-title" id="lbl-preset-normal" data-i18n="presetNormal">حالت کاری عادی</span>
+                <span class="preset-tile-desc" id="lbl-preset-normal-desc" data-i18n="presetNormalDesc">سپر ضدحذف فعال، منشی روی شیفت شبانه (۲۲ تا ۰۸)، شکار خودکار روشن</span>
+              </button>
+              <button type="button" class="preset-tile" id="btn-preset-travel" data-action="ctrl:preset" data-preset="travel">
+                <span class="preset-tile-title" id="lbl-preset-travel" data-i18n="presetTravel">حالت سفر و مرخصی</span>
+                <span class="preset-tile-desc" id="lbl-preset-travel-desc" data-i18n="presetTravelDesc">منشی ۲۴ ساعته با پیام سفر، سپر حداکثری (آستانه ۳ پیام) و شکار کامل</span>
+              </button>
+              <button type="button" class="preset-tile" id="btn-preset-focus" data-action="ctrl:preset" data-preset="focus">
+                <span class="preset-tile-title" id="lbl-preset-focus" data-i18n="presetFocus">حالت سکوت و تمرکز</span>
+                <span class="preset-tile-desc" id="lbl-preset-focus-desc" data-i18n="presetFocusDesc">منشی ۲۴ ساعته با پیام عدم دسترسی، خاموشی لاگ ری‌اکشن و تمرکز روی رادار</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-two-col">
+            <!-- Anti-Wipe & Security Shields -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="lbl-ctrl-shield-title" data-i18n="ctrlShieldTitle">سپرهای امنیتی و ضدحذف</h2>
+                  <p class="panel-sub" id="lbl-ctrl-shield-sub" data-i18n="ctrlShieldSub">معادل منوی «مدیریت اعلان‌ها و سپرهای امنیتی» در ربات</p>
+                </div>
+              </div>
+              <div class="switch-list">
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-antiwipe" data-i18n="ctrlAntiwipe">سپر ضدحذف رگباری (Anti-Wipe)</div>
+                    <div class="switch-desc" id="lbl-ctrl-antiwipe-desc" data-i18n="ctrlAntiwipeDesc">هشدار فوری هنگام حذف انبوه پیام‌ها توسط مخاطب</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-antiwipe" aria-label="سپر ضدحذف رگباری" data-change="ctrl:toggle" data-prop="antiWipeEnabled">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-block-label" id="lbl-ctrl-anticount" data-i18n="ctrlAnticount">آستانه تعداد پیام حذف‌شده</div>
+                  <div class="segmented-bar" id="seg-anti-count">
+                    <button type="button" class="seg-btn" data-val="3" data-action="ctrl:set" data-prop="antiWipeCount">3 پیام</button>
+                    <button type="button" class="seg-btn" data-val="5" data-action="ctrl:set" data-prop="antiWipeCount">5 پیام</button>
+                    <button type="button" class="seg-btn" data-val="10" data-action="ctrl:set" data-prop="antiWipeCount">10 پیام</button>
+                    <button type="button" class="seg-btn" data-val="20" data-action="ctrl:set" data-prop="antiWipeCount">20 پیام</button>
+                  </div>
+                  <div class="inline-custom-row">
+                    <input type="number" id="ctrl-antiwipe-count-custom" class="input-field custom-num-input mono" min="1" max="100" value="5" aria-label="آستانه سفارشی پیام">
+                    <button type="button" class="btn btn-subtle btn-sm" data-action="ctrl:save-aw-count" id="btn-save-aw-count" data-i18n="btnSaveAwCount">ثبت عدد دلخواه</button>
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-block-label" id="lbl-ctrl-antiwin" data-i18n="ctrlAntiwin">پنجره زمانی لغزشی</div>
+                  <div class="segmented-bar" id="seg-anti-win">
+                    <button type="button" class="seg-btn" data-val="30" data-action="ctrl:set" data-prop="antiWipeWindowSec">30 ثانیه</button>
+                    <button type="button" class="seg-btn" data-val="60" data-action="ctrl:set" data-prop="antiWipeWindowSec">60 ثانیه</button>
+                    <button type="button" class="seg-btn" data-val="120" data-action="ctrl:set" data-prop="antiWipeWindowSec">120 ثانیه</button>
+                    <button type="button" class="seg-btn" data-val="300" data-action="ctrl:set" data-prop="antiWipeWindowSec">300 ثانیه</button>
+                  </div>
+                  <div class="inline-custom-row">
+                    <input type="number" id="ctrl-antiwipe-win-custom" class="input-field custom-num-input mono" min="10" max="3600" value="60" aria-label="پنجره زمانی سفارشی به ثانیه">
+                    <button type="button" class="btn btn-subtle btn-sm" data-action="ctrl:save-aw-win" id="btn-save-aw-win" data-i18n="btnSaveAwWin">ثبت ثانیه دلخواه</button>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-autovip" data-i18n="ctrlAutovip">ارتقای خودکار به VIP هنگام ضدحذف</div>
+                    <div class="switch-desc" id="lbl-ctrl-autovip-desc" data-i18n="ctrlAutovipDesc">حفظ دائمی تاریخچه مخاطب در صورت تشخیص پاکسازی عمدی</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-autovip" aria-label="ارتقای خودکار به VIP" data-change="ctrl:toggle" data-prop="antiWipeAutoVip">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-reactions" data-i18n="ctrlReactions">پایش و ثبت ری‌اکشن‌ها</div>
+                    <div class="switch-desc" id="lbl-ctrl-reactions-desc" data-i18n="ctrlReactionsDesc">ثبت واکنش‌های ایموجی مخاطبان روی پیام‌های چت</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-reactions" aria-label="پایش ری‌اکشن‌ها" data-change="ctrl:toggle" data-prop="reactionLoggerEnabled">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-vault" data-i18n="ctrlVault">شکار خودکار رسانه‌های زماندار</div>
+                    <div class="switch-desc" id="lbl-ctrl-vault-desc" data-i18n="ctrlVaultDesc">بایگانی فوری عکس، ویدیو و ویس یک‌بارمصرف قبل از انقضا</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-vault" aria-label="شکار رسانه‌های زماندار" data-change="ctrl:toggle" data-prop="autoVaultAllTimed">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-radar" data-i18n="ctrlRadar">رادار پایش تهدیدات و واژگان حساس</div>
+                    <div class="switch-desc" id="lbl-ctrl-radar-desc" data-i18n="ctrlRadarDesc">ارسال هشدار آنی به تاپیک اعلان‌ها در صورت تطابق کلمات</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-radar" aria-label="رادار تهدیدات" data-change="ctrl:toggle" data-prop="threatRadarEnabled">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Retention, Self-Destruct, Delivery & Offsite Mirror -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="lbl-ctrl-ret-title" data-i18n="ctrlRetTitle">ماندگاری، زماندار و مسیر گزارش‌ها</h2>
+                  <p class="panel-sub" id="lbl-ctrl-ret-sub" data-i18n="ctrlRetSub">تنظیم دوره پاکسازی خودکار، پیام‌های خودتخریب و آینه‌سازی برون‌سایت</p>
+                </div>
+              </div>
+              <div class="switch-list">
+                <div class="control-block">
+                  <div class="control-block-head">
+                    <span class="control-block-label" id="lbl-ctrl-retention" data-i18n="ctrlRetention">دوره ماندگاری پیام‌ها (Retention)</span>
+                    <button type="button" class="btn btn-subtle btn-sm" data-action="ops:cleanup" id="btn-ctrl-cleanup" data-i18n="btnCtrlCleanup">اجرای پاکسازی اکنون</button>
+                  </div>
+                  <div class="segmented-bar" id="seg-retention">
+                    <button type="button" class="seg-btn" data-val="0" data-action="ctrl:set" data-prop="retentionDays">دائمی</button>
+                    <button type="button" class="seg-btn" data-val="1" data-action="ctrl:set" data-prop="retentionDays">1 روز</button>
+                    <button type="button" class="seg-btn" data-val="3" data-action="ctrl:set" data-prop="retentionDays">3 روز</button>
+                    <button type="button" class="seg-btn" data-val="7" data-action="ctrl:set" data-prop="retentionDays">7 روز</button>
+                    <button type="button" class="seg-btn" data-val="14" data-action="ctrl:set" data-prop="retentionDays">14 روز</button>
+                    <button type="button" class="seg-btn" data-val="30" data-action="ctrl:set" data-prop="retentionDays">30 روز</button>
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-block-label" id="lbl-ctrl-cleanup-int" data-i18n="ctrlCleanupInt">فاصله اجرای پاکسازی خودکار</div>
+                  <div class="segmented-bar" id="seg-cleanup-interval">
+                    <button type="button" class="seg-btn" data-val="6" data-action="ctrl:set" data-prop="autoCleanupIntervalHours">هر 6 ساعت</button>
+                    <button type="button" class="seg-btn" data-val="12" data-action="ctrl:set" data-prop="autoCleanupIntervalHours">هر 12 ساعت</button>
+                    <button type="button" class="seg-btn" data-val="24" data-action="ctrl:set" data-prop="autoCleanupIntervalHours">هر 24 ساعت</button>
+                    <button type="button" class="seg-btn" data-val="48" data-action="ctrl:set" data-prop="autoCleanupIntervalHours">هر 48 ساعت</button>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-sd-ind" data-i18n="ctrlSdInd">نشانگر پیام‌های خودتخریب</div>
+                    <div class="switch-desc" id="lbl-ctrl-sd-ind-desc" data-i18n="ctrlSdIndDesc">نمایش برچسب زمان باقی‌مانده روی پیام‌های زماندار ارسالی</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-sd-indicator" aria-label="نشانگر پیام خودتخریب" data-change="ctrl:toggle" data-prop="selfDestructIndicator">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-block-label" id="lbl-ctrl-sd-sec" data-i18n="ctrlSdSec">تایمر پیش‌فرض پیام خودتخریب</div>
+                  <div class="segmented-bar" id="seg-sd-sec">
+                    <button type="button" class="seg-btn" data-val="10" data-action="ctrl:set" data-prop="selfDestructDefaultSec">10 ثانیه</button>
+                    <button type="button" class="seg-btn" data-val="30" data-action="ctrl:set" data-prop="selfDestructDefaultSec">30 ثانیه</button>
+                    <button type="button" class="seg-btn" data-val="60" data-action="ctrl:set" data-prop="selfDestructDefaultSec">60 ثانیه</button>
+                    <button type="button" class="seg-btn" data-val="120" data-action="ctrl:set" data-prop="selfDestructDefaultSec">120 ثانیه</button>
+                  </div>
+                  <div class="inline-custom-row">
+                    <input type="number" id="ctrl-sd-custom" class="input-field custom-num-input mono" min="5" max="3600" value="30" aria-label="زمان سفارشی خودتخریب">
+                    <button type="button" class="btn btn-subtle btn-sm" data-action="ctrl:save-sd-custom" id="btn-save-sd-custom" data-i18n="btnSaveSdCustom">ثبت ثانیه دلخواه</button>
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <div class="control-block-label" id="lbl-ctrl-delivery" data-i18n="ctrlDelivery">مسیر تحویل گزارش‌ها و لاگ‌ها</div>
+                  <div class="segmented-bar" id="seg-delivery">
+                    <button type="button" class="seg-btn" data-val="group_prefer" data-action="ctrl:set" data-prop="deliveryMode" data-type="string">اولویت سوپرگروه آرشیو</button>
+                    <button type="button" class="seg-btn" data-val="direct_only" data-action="ctrl:set" data-prop="deliveryMode" data-type="string">ارسال مستقیم به پیوی مالک</button>
+                    <button type="button" class="seg-btn" data-val="both" data-action="ctrl:set" data-prop="deliveryMode" data-type="string">همزمان گروه و پی‌وی</button>
+                  </div>
+                </div>
+
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-ctrl-mirror" data-i18n="ctrlMirror">آینه‌سازی برون‌سایت (Offsite Mirror)</div>
+                    <div class="switch-desc" id="lbl-ctrl-mirror-desc" data-i18n="ctrlMirrorDesc">ارسال رونوشت امن رسانه‌های شکارشده به ربات دوم، چت پشتیبان یا وب‌هوک</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-offsite-mirror" aria-label="آینه‌سازی برون‌سایت" data-change="ctrl:toggle" data-prop="offsiteMirrorEnabled">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <div class="credentials-grid">
+                  <div class="credentials-row">
+                    <input type="password" id="ctrl-offsite-token" data-i18n-ph="offsiteTokenPh" class="input-field mono" placeholder="توکن ربات پشتیبان (Bot Token)" aria-label="توکن ربات پشتیبان" dir="ltr">
+                    <input type="text" id="ctrl-offsite-chatid" data-i18n-ph="offsiteChatPh" class="input-field mono" placeholder="شناسه چت/کانال مقصد (Chat ID)" aria-label="شناسه چت آینه‌سازی" dir="ltr">
+                  </div>
+                  <div class="form-inline-save">
+                    <input type="url" id="ctrl-offsite-webhook" class="input-field mono" placeholder="https://backup-server.example/webhook" aria-label="آدرس وب‌هوک آینه‌سازی" dir="ltr">
+                    <button type="button" class="btn btn-primary btn-sm" data-action="ctrl:save-offsite" id="btn-save-offsite" data-i18n="btnSaveOffsite">ذخیره آینه‌سازی</button>
+                  </div>
+                </div>
+
+                <div class="panic-control-box">
+                  <div>
+                    <div class="switch-title danger-text" id="lbl-ctrl-panic-title" data-i18n="ctrlPanicTitle">حالت اضطراری (Panic Lockdown)</div>
+                    <div class="switch-desc" id="lbl-ctrl-panic-desc" data-i18n="ctrlPanicDesc">معلق‌سازی پاسخگویی خودکار و قفل سریع عملیات حساس ربات</div>
+                  </div>
+                  <button type="button" id="btn-ctrl-panic" class="btn btn-outline-danger" data-action="ctrl:panic">فعال‌سازی اضطرار</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pack B: Telegram Log Formatter & Silent Categories Customizer -->
+          <div class="surface-panel" id="ctrl-log-formatter-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="ctrlLogTitle">🎨 قالب پیام‌های ربات، تقویم و اعلان بی‌صدا در گروه لاگ</h2>
+                <p class="panel-sub" data-i18n="ctrlLogSub">تمامی پیام‌های ربات با راست‌چینی کامل و لینک تمیز پی‌وی بدون تگ ارسال می‌شوند؛ جزئیات نمایش را اینجا شخصی‌سازی کنید</p>
+              </div>
+            </div>
+            <div class="grid-two-col" style="margin-top: 8px;">
+              <div class="switch-list">
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" data-i18n="ctrlJalaliTitle">تقویم شمسی در پیام‌های ربات و گروه لاگ</div>
+                    <div class="switch-desc" data-i18n="ctrlJalaliDesc">نمایش تاریخ به شکل ۱۴۰۵/۰۹/۲۶ به‌جای تاریخ میلادی</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-jalali" checked aria-label="تقویم شمسی" data-change="ctrl:toggle" data-prop="botCalendarJalali">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" data-i18n="ctrlInlineBtnsTitle">دکمه‌های سریع زیر کارت‌های مهم گروه لاگ</div>
+                    <div class="switch-desc" data-i18n="ctrlInlineBtnsDesc">افزودن دکمه‌های «پرونده در پی‌وی · VIP · بی‌صدا» زیر کارت‌های حذف، ویرایش و هشدار</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-inline-btns" checked aria-label="دکمه‌های سریع زیر کارت گروه" data-change="ctrl:toggle" data-prop="logInlineButtons">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" data-i18n="ctrlShowIdTitle">نمایش شناسه عددی (ID) کنار لینک پی‌وی در گروه</div>
+                    <div class="switch-desc" data-i18n="ctrlShowIdDesc">به‌صورت پیش‌فرض خاموش است تا کارت‌ها خلوت و فقط شامل لینک تمیز به پی‌وی باشند</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-show-id" aria-label="نمایش شناسه عددی در گروه" data-change="ctrl:toggle" data-prop="logShowNumericId">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+                <div class="switch-row">
+                  <div class="switch-info">
+                    <div class="switch-title" data-i18n="ctrlOwnerSelfEditsTitle">ثبت ویرایش‌های خود مالک در لاگ و آمار</div>
+                    <div class="switch-desc" data-i18n="ctrlOwnerSelfEditsDesc">در حالت خاموش (پیش‌فرض)، ویرایش پیام‌های ارسالی خود شما بی‌صدا همگام می‌شود تا شمارنده‌ها و گروه لاگ شلوغ نشوند</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="ctrl-owner-self-edits" aria-label="ثبت ویرایش‌های خود مالک" data-change="ctrl:toggle" data-prop="logOwnerSelfEdits">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+                <div class="control-block">
+                  <div class="control-block-label" data-i18n="ctrlSilentTitle">🔕 ارسال بی‌صدا (Silent) به‌تفکیک تاپیک گروه</div>
+                  <p class="switch-desc" style="margin-bottom: 4px;" data-i18n="ctrlSilentDesc">تاپیک‌های انتخاب‌شده بدون ایجاد صدای اعلان به گروه ارسال می‌شوند:</p>
+                  <div id="ctrl-silent-cats" class="silent-cats-grid"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="control-block-label" style="margin-bottom: 6px;" data-i18n="ctrlPreviewTitle">👁️ پیش‌نمایش زنده کارت گروه لاگ (راست‌چین و بدون تگ)</div>
+                <div id="ctrl-log-preview" class="tg-log-preview"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 3: SMART SECRETARY, WATCHLIST & FAQ       -->
+        <!-- ============================================== -->
+        <section id="tab-secretary" class="tab-pane">
+          <div class="grid-two-col">
+            <!-- Visual Auto-Reply Schedule -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="lbl-sec-panel-title" data-i18n="secTitle">منشی پاسخگوی خودکار و شیفت کاری</h2>
+                  <p class="panel-sub" id="sec-live-badge">وضعیت زنده منشی</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="sec-master-switch" aria-label="فعال‌سازی منشی خودکار" data-change="sec:master-toggle">
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="panel-body">
+                <div class="segmented-bar">
+                  <button type="button" class="seg-btn active" id="sec-preset-night" data-i18n="secPresetNight" data-action="sec:preset" data-preset="night">شیفت شبانه (22 - 08)</button>
+                  <button type="button" class="seg-btn" id="sec-preset-day" data-i18n="secPresetDay" data-action="sec:preset" data-preset="day">شیفت روزانه (08 - 20)</button>
+                  <button type="button" class="seg-btn" id="sec-preset-all" data-i18n="secPresetAll" data-action="sec:preset" data-preset="all">24 ساعته (دائم)</button>
+                </div>
+
+                <!-- 24-Hour Interactive Timeline -->
+                <div class="timeline-box">
+                  <div class="timeline-hours-bar" id="timeline-hours-bar" aria-label="جدول ۲۴ ساعته شیفت"></div>
+                  <div class="timeline-meta-row">
+                    <span id="timeline-range-text">بازه فعال: 22:00 الی 08:00</span>
+                    <span id="tehran-clock-text" class="mono">ساعت تهران: --:--</span>
+                  </div>
+                </div>
+
+                <!-- Hour Range Sliders -->
+                <div class="sliders-row">
+                  <div class="slider-field">
+                    <label for="sec-start-slider"><span id="lbl-sec-start" data-i18n="secStart">ساعت شروع:</span> <strong id="sec-start-hour-val" class="mono">22:00</strong></label>
+                    <input type="range" id="sec-start-slider" min="0" max="23" value="22" data-input="sec:hour-slide">
+                  </div>
+                  <div class="slider-field">
+                    <label for="sec-end-slider"><span id="lbl-sec-end" data-i18n="secEnd">ساعت پایان:</span> <strong id="sec-end-hour-val" class="mono">08:00</strong></label>
+                    <input type="range" id="sec-end-slider" min="0" max="24" value="8" data-input="sec:hour-slide">
+                  </div>
+                </div>
+
+                <!-- Cooldown Stepper (mirrors sec_cd:sub15 / sec_cd:add15 in bot) -->
+                <div class="switch-row compact">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-sec-cd" data-i18n="secCd">دوره استراحت ارسال مجدد</div>
+                    <div class="switch-desc" id="lbl-sec-cd-desc" data-i18n="secCdDesc">حداقل فاصله زمانی بین دو پاسخ خودکار به یک مخاطب</div>
+                  </div>
+                  <div class="stepper-control">
+                    <button type="button" id="btn-cd-sub" data-i18n="btnCdSub" class="btn btn-subtle btn-sm" data-action="sec:cd-step" data-delta="-15" aria-label="کاهش ۱۵ دقیقه">15- دقیقه</button>
+                    <input type="number" id="sec-cooldown-input" class="stepper-input mono" min="0" max="1440" value="60" aria-label="دوره استراحت به دقیقه" data-change="sec:cd-custom">
+                    <span id="sec-cooldown-val" class="mono stepper-val" style="display:none;">60</span>
+                    <button type="button" id="btn-cd-add" data-i18n="btnCdAdd" class="btn btn-subtle btn-sm" data-action="sec:cd-step" data-delta="15" aria-label="افزایش ۱۵ دقیقه">15+ دقیقه</button>
+                  </div>
+                </div>
+
+                <!-- VIP Bypass -->
+                <div class="switch-row compact">
+                  <div class="switch-info">
+                    <div class="switch-title" id="lbl-sec-vip-title" data-i18n="secVipTitle">مستثنی کردن مشتریان VIP</div>
+                    <div class="switch-desc" id="lbl-sec-vip-desc" data-i18n="secVipDesc">مشتریان VIP پیام خودکار دریافت نمی‌کنند</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="sec-vip-bypass" checked aria-label="مستثنی کردن مشتریان VIP" data-change="sec:save">
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+
+                <!-- Quick DND (Do-Not-Disturb) right inside Secretary -->
+                <div class="control-block" id="sec-dnd-block" style="margin-top: 10px;">
+                  <div class="control-block-head">
+                    <span class="control-block-label" data-i18n="secDndTitle">🌙 حالت مزاحم نشو (DND موقت منشی و FAQ)</span>
+                    <span id="sec-dnd-status" class="muted-meta mono" data-i18n="stateOff">خاموش</span>
+                  </div>
+                  <div class="segmented-bar" id="seg-sec-dnd">
+                    <button type="button" class="seg-btn" data-action="sec:dnd" data-minutes="0">خاموش</button>
+                    <button type="button" class="seg-btn" data-action="sec:dnd" data-minutes="30">۳۰ دقیقه</button>
+                    <button type="button" class="seg-btn" data-action="sec:dnd" data-minutes="60">۱ ساعت</button>
+                    <button type="button" class="seg-btn" data-action="sec:dnd" data-minutes="120">۲ ساعت</button>
+                    <button type="button" class="seg-btn" data-action="sec:dnd" data-minutes="480">۸ ساعت</button>
+                  </div>
+                </div>
+
+                <!-- Secretary Media Reply Studio (Replaces /setreplymedia) -->
+                <div class="control-block" id="secretary-media-panel" style="margin-top: 10px;">
+                  <div class="control-block-head">
+                    <span class="control-block-label" data-i18n="secMediaTitle">📎 پاسخ رسانه‌ای منشی خودکار</span>
+                    <button type="button" class="btn btn-subtle btn-xs" id="btn-sec-clear-media" data-action="sec:media-clear" style="display: none;" data-i18n="secMediaClear">🗑️ حذف رسانه</button>
+                  </div>
+                  <div id="secretary-media-status" class="muted-meta" style="margin-bottom: 8px;" data-i18n="secMediaStatusInit">حالت فعلی: فقط متنی</div>
+                  <div class="form-inline-save" style="flex-wrap: wrap;">
+                    <select id="sec-media-type" class="select-field" aria-label="نوع رسانه منشی" style="flex: 0 1 135px;">
+                      <option value="photo">🖼️ تصویر</option>
+                      <option value="voice">🎙️ ویس</option>
+                      <option value="video">🎬 ویدیو</option>
+                      <option value="audio">🎵 صوت</option>
+                      <option value="document">📄 فایل</option>
+                      <option value="sticker">✨ استیکر</option>
+                      <option value="video_note">⭕️ ویدیو نوت</option>
+                    </select>
+                    <input type="text" id="sec-media-file-id" class="input-field mono" dir="ltr" data-i18n-ph="secMediaFileIdPh" placeholder="Telegram file_id (یا فایل را مستقیم در پیوی ربات بفرستید و دکمه شیشه‌ای بزنید)" style="flex: 1 1 200px;">
+                    <button type="button" class="btn btn-subtle btn-sm" data-action="sec:media-save" data-i18n="secMediaSave">ثبت رسانه</button>
+                  </div>
+                </div>
+
+                <!-- Reply Text -->
+                <div class="form-field">
+                  <label for="sec-reply-text" id="lbl-sec-msg" data-i18n="secMsg">متن پاسخ خودکار منشی</label>
+                  <textarea id="sec-reply-text" class="textarea-field" rows="3" data-i18n-ph="secReplyPh" placeholder="سلام! پیام شما دریافت شد..." data-input="sec:char-count"></textarea>
+                  <div class="field-footer">
+                    <span id="sec-char-count" class="muted-meta mono">0 کاراکتر</span>
+                    <button type="button" class="btn btn-primary" data-action="sec:save" id="btn-save-sec" data-i18n="btnSaveSec">ذخیره تنظیمات منشی</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Watchlist Radar & FAQ Rules -->
+            <div class="stack-col">
+              <!-- Keyword Watchlist Radar -->
+              <div class="surface-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title" id="lbl-radar-panel-title" data-i18n="radarTitle">رادار کلمات دیده‌بان (Watchlist)</h2>
+                    <p class="panel-sub" id="radar-count-badge">0 کلمه فعال</p>
+                  </div>
+                  <button type="button" class="btn btn-subtle btn-sm" data-action="sec:radar-clear" id="btn-clear-radar" data-i18n="clearAll">پاکسازی همه</button>
+                </div>
+                <div class="panel-body">
+                  <div class="form-inline-save">
+                    <input type="text" id="radar-input" data-i18n-ph="radarPlaceholder" class="input-field" placeholder="افزودن کلمه کلیدی (مثلاً: قیمت، واریز، پیگیری)..." data-keydown="sec:radar-key">
+                    <button type="button" class="btn btn-primary" data-action="sec:radar-add" id="btn-add-radar" data-i18n="btnAdd">افزودن</button>
+                  </div>
+                  <div id="radar-chips-container" class="tag-flow">
+                    <div class="empty-inline" data-i18n="loading">در حال بارگذاری...</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FAQ Rules Manager (mirrors /faqs, /addfaq, /delfaq) -->
+              <div class="surface-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title" id="lbl-faq-panel-title" data-i18n="faqTitle">قوانین پاسخ هوشمند (FAQ)</h2>
+                    <p class="panel-sub" id="faq-count-badge">0 قانون ثبت‌شده</p>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <div class="faq-create-form">
+                    <div class="faq-inputs-row">
+                      <input type="text" id="faq-keyword-input" data-i18n-ph="faqKwPlaceholder" class="input-field" placeholder="کلمه کلیدی سوال (مثلاً: ساعت کاری)">
+                      <select id="faq-mode-select" class="select-field" aria-label="حالت ارسال FAQ">
+                        <option value="auto">ارسال خودکار (Auto)</option>
+                        <option value="ask">تایید یک‌کلیکی (Ask)</option>
+                      </select>
+                    </div>
+                    <div class="form-inline-save">
+                      <input type="text" id="faq-reply-input" data-i18n-ph="faqReplyPlaceholder" class="input-field" placeholder="متن پاسخ پیشنهادی یا خودکار..." data-enter="sec:faq-add">
+                      <button type="button" class="btn btn-primary" data-action="sec:faq-add" id="btn-add-faq" data-i18n="btnAddFaq">ثبت قانون</button>
+                    </div>
+                  </div>
+                  <div id="faq-list-container" class="faq-list">
+                    <div class="empty-inline" data-i18n="loadingFaq">در حال بارگذاری قوانین FAQ...</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 4: CUSTOMER ACCOUNTS LEDGER (CRM)         -->
+        <!-- ============================================== -->
+        <section id="tab-ledger" class="tab-pane">
+          <div class="surface-panel">
+            <div class="ledger-toolbar">
+              <div class="search-wrap">
+                <svg class="search-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="ledger-search" data-i18n-ph="searchPlaceholder" class="input-field search-input" placeholder="جستجو بر اساس نام، یوزرنیم، برچسب یا شناسه عددی..." data-input="ledger:search-input">
+                <button type="button" class="search-clear-btn" data-action="ledger:search-reset" aria-label="پاک کردن جستجو">×</button>
+              </div>
+              <div class="segmented-bar toolbar-segments">
+                <button type="button" class="seg-btn active" data-filter="all" data-action="ledger:filter" id="btn-filter-all" data-i18n="filterAll">همه مخاطبان</button>
+                <button type="button" class="seg-btn" data-filter="vip" data-action="ledger:filter" id="btn-filter-vip" data-i18n="filterVip">حساب‌های VIP</button>
+                <button type="button" class="seg-btn" data-filter="ignored" data-action="ledger:filter" id="btn-filter-ignored" data-i18n="filterIgnored">بی‌صدا شده</button>
+              </div>
+            </div>
+
+            <!-- Pack C: Smart CRM Segment Chips -->
+            <div class="smart-segment-row" id="ledger-smart-segments">
+              <button type="button" class="inbox-pill" data-filter="high_deleters" data-action="ledger:filter" data-i18n="segHighDel">🔥 حذف‌کنندگان پرخطر (+۳ حذف)</button>
+              <button type="button" class="inbox-pill" data-filter="has_reminders" data-action="ledger:filter" data-i18n="segHasRem">⏰ دارای یادآور باز</button>
+              <button type="button" class="inbox-pill" data-filter="mirror" data-action="ledger:filter" data-i18n="segMirror">🪞 حالت آینه فعال</button>
+              <button type="button" class="inbox-pill" data-filter="inactive_30d" data-action="ledger:filter" data-i18n="segInactive30d">💤 غیرفعال (+۳۰ روز)</button>
+            </div>
+
+            <div class="crm-direct-lookup">
+              <input type="number" id="ledger-direct-id" data-i18n-ph="directIdPh" class="input-field" placeholder="باز کردن یا ثبت پرونده با شناسه عددی تلگرام..." aria-label="شناسه عددی مخاطب" dir="auto" data-enter="ledger:open-by-id">
+              <button type="button" class="btn btn-subtle btn-sm" data-action="ledger:open-by-id" id="btn-open-by-id" data-i18n="btnOpenById">باز کردن با شناسه</button>
+              <button type="button" class="btn btn-subtle btn-sm" data-action="ledger:export-csv" id="btn-export-crm-csv" data-i18n="btnExportCsv">خروجی اکسل (CSV)</button>
+            </div>
+
+            <!-- Pack C: Floating Bulk CRM Action Bar -->
+            <div id="ledger-bulk-bar" class="bulk-action-bar" style="display: none;">
+              <div class="bulk-action-group">
+                <strong id="ledger-bulk-count">0</strong>
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk" data-op="setVip">⭐ VIP</button>
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk" data-op="unsetVip" data-i18n="bulkUnvip">☆ لغو VIP</button>
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk" data-op="mute" data-i18n="bulkMute">🔕 بی‌صدا</button>
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk" data-op="unmute" data-i18n="bulkUnmute">🔔 باصدا</button>
+              </div>
+              <div class="bulk-action-group">
+                <input type="text" id="ledger-bulk-tag" class="input-field" style="width: 130px; padding: 5px 8px; font-size: 12px;" data-i18n-ph="bulkTagPh" placeholder="نام برچسب...">
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk" data-op="addTag" data-i18n="bulkAddTag">🏷 افزودن برچسب</button>
+                <select id="ledger-bulk-stage" class="select-field" style="width: 135px; padding: 5px 8px; font-size: 12px;" aria-label="تغییر مرحله گروهی">
+                  <option value="new">مخاطب جدید</option>
+                  <option value="active">در حال مذاکره</option>
+                  <option value="pending_payment">در انتظار پرداخت</option>
+                  <option value="followup">نیازمند پیگیری</option>
+                  <option value="closed">بسته‌شده</option>
+                </select>
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk" data-op="setStage" data-i18n="bulkSetStage">📇 تغییر مرحله</button>
+                <button type="button" class="btn btn-primary btn-xs" data-action="ledger:bulk-broadcast" data-i18n="bulkBroadcast">📢 پیام گروهی</button>
+                <button type="button" class="btn btn-subtle btn-xs" data-action="ledger:bulk-clear" data-i18n="bulkClear">✕ لغو</button>
+              </div>
+            </div>
+
+            <!-- High-Density Customer Table/List -->
+            <div id="ledger-container" class="ledger-table-wrap">
+              <div class="empty-inline" data-i18n="loadingCustomers">در حال بارگذاری پایگاه داده مخاطبان...</div>
+            </div>
+
+            <!-- Pagination -->
+            <div id="ledger-pagination" class="pagination-bar" style="display: none;">
+              <button type="button" class="btn btn-subtle btn-sm" id="btn-ledger-prev" data-i18n="btnPrev" data-action="ledger:page" data-delta="-1">قبلی</button>
+              <span id="ledger-page-status" class="muted-meta">1 / 1</span>
+              <button type="button" class="btn btn-subtle btn-sm" id="btn-ledger-next" data-i18n="btnNext" data-action="ledger:page" data-delta="1">بعدی</button>
+            </div>
+          </div>
+
+          <!-- Pipeline Board (CRM stages overview) -->
+          <div class="surface-panel" id="pipeline-board-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="pipelineTitle">📇 بورد مراحل پرونده (Pipeline)</h2>
+                <p class="panel-sub" data-i18n="pipelineSub">مرحله هر مخاطب را از کارت او تغییر دهید — تا ۳۰۰ مخاطب اخیر نمایش داده می‌شود</p>
+              </div>
+              <button type="button" class="btn btn-subtle btn-sm" data-action="ledger:pipeline-refresh" data-i18n="pipelineRefresh">🔄 تازه‌سازی</button>
+            </div>
+            <div id="pipeline-board" class="pipeline-board">
+              <div class="empty-inline" data-i18n="loadingPipeline">در حال بارگذاری بورد پرونده‌ها...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 5: MACRO SOUNDBOARD & VISUAL STUDIO       -->
+        <!-- ============================================== -->
+        <section id="tab-macros" class="tab-pane">
+          <div class="surface-panel">
+            <div class="panel-header archive-mode-header">
+              <div>
+                <h2 class="panel-title" id="lbl-macro-panel-title" data-i18n="macroPanelTitle">استودیوی ماکروها و ارسال گروهی هدفمند</h2>
+                <p class="panel-sub"><span id="deck-count-badge" class="mono">0</span> · <span id="lbl-macro-help" data-i18n="macroHelp">برای کپی روی کارت کلیک کنید یا پیام گروهی هوشمند ارسال کنید</span></p>
+              </div>
+              <div class="crm-row-actions">
+                <div class="segmented-bar" id="seg-macros-mode">
+                  <button type="button" class="seg-btn active" data-val="deck" data-action="macro:submode">⚡️ ماکروها</button>
+                  <button type="button" class="seg-btn" data-val="broadcast" data-action="macro:submode">📢 ارسال گروهی (Broadcast)</button>
+                </div>
+                <button type="button" class="btn btn-primary" data-action="macro:studio-open" id="btn-open-studio" data-i18n="btnOpenStudio">ساخت ماکروی جدید</button>
+              </div>
+            </div>
+
+            <div id="macros-deck-pane">
+              <div id="macros-deck-grid" class="macro-grid">
+                <div class="empty-inline" data-i18n="loadingMacros">در حال بارگذاری ماکروها...</div>
+              </div>
+            </div>
+
+            <!-- Pack D: Targeted Broadcast / Campaign Studio -->
+            <div id="macros-broadcast-pane" style="display: none;">
+              <div class="broadcast-grid">
+                <div class="stack-col">
+                  <div class="form-two-col">
+                    <div class="form-field">
+                      <label for="bc-segment" data-i18n="bcSegment">مخاطبان هدف</label>
+                      <select id="bc-segment" class="select-field" data-change="macro:bc-segment">
+                        <option value="vip">⭐ مشتریان ویژه (VIP)</option>
+                        <option value="stage">📇 بر اساس مرحله Pipeline</option>
+                        <option value="tag">🏷 بر اساس برچسب (Tag)</option>
+                        <option value="selected">☑️ انتخاب‌شده از لیست CRM</option>
+                        <option value="all">👥 همه مخاطبان فعال (تا ۵۰ نفر اخیر)</option>
+                      </select>
+                    </div>
+                    <div class="form-field" id="bc-stage-wrap" style="display: none;">
+                      <label for="bc-stage" data-i18n="bcStage">انتخاب مرحله</label>
+                      <select id="bc-stage" class="select-field">
+                        <option value="new">مخاطب جدید</option>
+                        <option value="active">در حال مذاکره</option>
+                        <option value="pending_payment">در انتظار پرداخت</option>
+                        <option value="followup">نیازمند پیگیری</option>
+                        <option value="closed">بسته‌شده</option>
+                      </select>
+                    </div>
+                    <div class="form-field" id="bc-tag-wrap" style="display: none;">
+                      <label for="bc-tag" data-i18n="bcTag">نام برچسب</label>
+                      <input type="text" id="bc-tag" class="input-field" data-i18n-ph="bcTagPh" placeholder="مثلاً: خریدار یا تسویه">
+                    </div>
+                  </div>
+
+                  <div class="form-two-col">
+                    <div class="form-field">
+                      <label for="bc-macro-load" data-i18n="bcMacroLoad">بارگذاری متن از ماکرو</label>
+                      <select id="bc-macro-load" class="select-field" data-change="macro:bc-load-macro">
+                        <option value="">انتخاب ماکرو (اختیاری)...</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="bc-ttl" data-i18n="bcTtl">تایمر خودتخریب اختیاری</label>
+                      <select id="bc-ttl" class="select-field">
+                        <option value="0">ارسال عادی (دائمی)</option>
+                        <option value="30">⏳ ۳۰ ثانیه</option>
+                        <option value="60">⏳ ۱ دقیقه</option>
+                        <option value="300">⏳ ۵ دقیقه</option>
+                        <option value="3600">⏳ ۱ ساعت</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="bc-text" data-i18n="bcText">متن پیام کمپین</label>
+                    <textarea id="bc-text" class="textarea-field" rows="4" data-i18n-ph="bcTextPh" placeholder="سلام {نام} عزیز! اطلاع‌رسانی جدید برای شما..." data-input="macro:bc-live-text"></textarea>
+                    <div class="broadcast-vars-bar">
+                      <span class="muted-meta" style="font-size: 12px;" data-i18n="bcVarsLabel">درج متغیر:</span>
+                      <button type="button" class="var-chip" data-action="macro:bc-insert-var" data-var="{نام}" data-var-en="{name}" data-i18n="bcVarName">{نام}</button>
+                      <button type="button" class="var-chip" data-action="macro:bc-insert-var" data-var="{نام_کامل}" data-var-en="{fullname}" data-i18n="bcVarFullName">{نام_کامل}</button>
+                    </div>
+                  </div>
+
+                  <div class="button-strip">
+                    <button type="button" class="btn btn-subtle" data-action="macro:bc-preview" data-i18n="bcPreviewBtn">👁️ پیش‌نمایش گیرندگان و متن</button>
+                    <button type="button" class="btn btn-primary" data-action="macro:bc-send" data-i18n="bcSendBtn">📢 ارسال کمپین گروهی</button>
+                  </div>
+                </div>
+
+                <div class="broadcast-preview-box">
+                  <div style="font-weight: 700; font-size: 13.5px;" data-i18n="bcPreviewTitle">پیش‌نمایش زنده کمپین</div>
+                  <div id="bc-preview-meta" class="muted-meta" style="font-size: 12.5px;" data-i18n="bcPreviewMetaInit">برای مشاهده تعداد دقیق گیرندگان، روی «پیش‌نمایش» بزنید.</div>
+                  <div id="bc-preview-bubble" class="tg-log-preview" style="margin-top: 0;" data-i18n="bcPreviewBubbleInit">سلام دوست گرامی...</div>
+                  <div id="bc-preview-recipients" class="broadcast-recipient-chips"></div>
+                  <div id="bc-result-box" class="action-output-box" style="display: none;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 6: ARCHIVE SUPERGROUP, DATABASE & RESET   -->
+        <!-- ============================================== -->
+        <section id="tab-system" class="tab-pane">
+          <div class="grid-two-col">
+            <!-- Supergroup & 8 Topics Control Center (mirrors panel:group) -->
+            <div class="surface-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="lbl-group-panel-title" data-i18n="groupPanelTitle">مدیریت سوپرگروه آرشیو و ۸ تاپیک</h2>
+                  <p class="panel-sub" id="sys-group-subtitle">وضعیت اتصال سوپرگروه</p>
+                </div>
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-group-link-toggle" data-action="sys:group-toggle">قطع اتصال</button>
+              </div>
+              <div class="panel-body">
+                <div class="group-link-form">
+                  <input type="text" id="sys-group-id-input" data-i18n-ph="grpIdPh" class="input-field mono" placeholder="شناسه عددی سوپرگروه (مثلاً -1002389104421)" aria-label="شناسه سوپرگروه" dir="ltr">
+                  <input type="text" id="sys-group-title-input" data-i18n-ph="grpTitlePh" class="input-field" placeholder="عنوان سوپرگروه آرشیو..." aria-label="عنوان سوپرگروه">
+                  <button type="button" class="btn btn-primary btn-sm" data-action="sys:group-save" id="btn-sys-save-group" data-i18n="btnSaveGroup">ثبت و اتصال گروه</button>
+                </div>
+                <div class="button-strip">
+                  <button type="button" class="btn btn-subtle btn-sm" data-action="sys:group-op" data-sub="setup_all" id="btn-grp-setup" data-i18n="grpSetup">ساخت / تنظیم تاپیک‌ها</button>
+                  <button type="button" class="btn btn-subtle btn-sm" data-action="sys:group-op" data-sub="ping_all" id="btn-grp-ping" data-i18n="grpPing">پینگ ۸ تاپیک</button>
+                  <button type="button" class="btn btn-subtle btn-sm" data-action="sys:group-op" data-sub="heal_all" id="btn-grp-heal" data-i18n="grpHeal">ترمیم تاپیک‌ها</button>
+                  <button type="button" class="btn btn-subtle btn-sm" data-action="sys:group-op" data-sub="repin_all" id="btn-grp-repin" data-i18n="grpRepin">پین مجدد کارت‌ها</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="sys:group-op" data-sub="boost" id="btn-grp-boost" data-i18n="grpBoost">بوست سامانه</button>
+                </div>
+                <div id="group-action-result" class="action-output-box" style="display: none;"></div>
+                <div id="topics-grid" class="topics-list">
+                  <div class="empty-inline" data-i18n="loadingTopics">در حال بارگذاری وضعیت تاپیک‌ها...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Database Maintenance & Media Storage -->
+            <div class="stack-col">
+              <div class="surface-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title" id="lbl-vacuum-title" data-i18n="vacuumTitle">نگهداری پایگاه داده و عملیات سرور</h2>
+                    <p class="panel-sub" id="lbl-vacuum-desc" data-i18n="vacuumDesc">تست سلامت، بررسی یکپارچگی، بهینه‌سازی و خروجی پشتیبان</p>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <div class="button-strip">
+                    <button type="button" id="btn-vacuum-trigger" data-i18n="btnVacuum" class="btn btn-primary" data-action="sys:vacuum">بهینه‌سازی دیتابیس (Vacuum)</button>
+                    <button type="button" class="btn btn-subtle" data-action="sys:maint" data-op="dbIntegrity" id="btn-db-integrity" data-i18n="btnDbIntegrity">بررسی یکپارچگی</button>
+                    <button type="button" class="btn btn-subtle" data-action="sys:maint" data-op="healthCheck" id="btn-sys-health" data-i18n="btnSysHealth">تست سلامت</button>
+                    <button type="button" class="btn btn-subtle" data-action="sys:maint" data-op="execBriefing" id="btn-sys-briefing" data-i18n="btnSysBriefing">گزارش مدیریتی</button>
+                    <button type="button" class="btn btn-subtle" data-action="ops:export-backup" id="btn-sys-backup" data-i18n="btnSysBackup">دانلود پشتیبان JSON</button>
+                    <button type="button" class="btn btn-subtle" data-action="sys:backup-restore-trigger" id="btn-sys-restore" data-i18n="btnSysRestore">بازیابی فایل JSON</button>
+                    <button type="button" class="btn btn-subtle" data-action="sys:backup-full" id="btn-sys-full-backup" data-i18n="btnFullBackup">💾 بک‌آپ کامل دیتابیس</button>
+                    <input type="file" id="sys-backup-file-input" accept="application/json,.json" style="display: none;" data-change="sys:backup-file">
+                  </div>
+                  <div id="backup-status-line" class="muted-meta" style="margin-top: 8px;" data-i18n="loading">...</div>
+                  <div id="vacuum-console-out" class="action-output-box" style="display: none;"></div>
+                </div>
+              </div>
+
+              <!-- Secondary Admins Management (owner only) -->
+              <div class="surface-panel" id="secondary-admins-panel" style="display: none;">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title" data-i18n="adminsTitle">🤝 دستیارها (دسترسی محدود)</h2>
+                    <p class="panel-sub" data-i18n="adminsSub">فقط‌مشاهده: فقط خواندن · عملیاتی: CRM و ارسال · مدیر: تنظیمات سیستم — ریست فکتوری همیشه فقط با مالک است</p>
+                  </div>
+                </div>
+                <div class="crm-direct-lookup" style="flex-wrap: wrap;">
+                  <input type="number" id="sec-admin-id" class="input-field" data-i18n-ph="adminIdPh" placeholder="شناسه عددی تلگرام دستیار..." aria-label="شناسه عددی دستیار" style="flex: 1 1 180px;">
+                  <input type="text" id="sec-admin-name" class="input-field" data-i18n-ph="adminNamePh" placeholder="نام دستیار (اختیاری)" aria-label="نام دستیار" style="flex: 1 1 140px;">
+                  <select id="sec-admin-role" class="select-field" aria-label="سطح دسترسی" style="flex: 0 1 150px;">
+                    <option value="viewer">فقط‌مشاهده</option>
+                    <option value="operator">عملیاتی</option>
+                    <option value="admin">مدیر</option>
+                  </select>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="sys:admin-add" data-i18n="btnAddAdmin">➕ افزودن دستیار</button>
+                </div>
+                <div id="sec-admins-list" class="sec-admins-list">
+                  <div class="empty-inline" data-i18n="loadingAdmins">در حال بارگذاری دستیارها...</div>
+                </div>
+              </div>
+
+              <div class="surface-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title" id="lbl-media-breakdown-title" data-i18n="mediaBreakdownTitle">تفکیک فضای رسانه‌های ذخیره‌شده</h2>
+                    <p class="panel-sub" id="sys-storage-summary" data-i18n="loadingMedia">مجموع فایل‌ها و حجم اشغال‌شده</p>
+                  </div>
+                </div>
+                <div id="media-breakdown-cells" class="media-list">
+                  <div class="empty-inline" data-i18n="loadingMedia">در حال محاسبه تفکیک رسانه‌ها...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Tier Reset Center (mirrors panel:reset with 2-step confirmation) -->
+          <div class="surface-panel danger-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title danger-text" id="lbl-reset-center-title" data-i18n="resetCenterTitle">مرکز فرماندهی ریست و بازنشانی سامانه</h2>
+                <p class="panel-sub" id="lbl-reset-center-sub" data-i18n="resetCenterSub">تمامی عملیات ریست با تایید دومرحله‌ای اجرا می‌شوند تا از حذف ناخواسته جلوگیری شود</p>
+              </div>
+            </div>
+            <div class="reset-grid">
+              <button type="button" class="reset-tile" data-action="sys:reset" data-scope="messages">
+                <span class="reset-tile-title" id="lbl-rst-messages" data-i18n="rstMessages">پاکسازی پیام‌ها و فایل‌ها</span>
+                <span class="reset-tile-desc" id="lbl-rst-messages-desc" data-i18n="rstMessagesDesc">حذف آرشیو پیام‌ها، ویرایش‌ها و صف زماندار</span>
+              </button>
+              <button type="button" class="reset-tile" data-action="sys:reset" data-scope="crm">
+                <span class="reset-tile-title" id="lbl-rst-crm" data-i18n="rstCrm">پاکسازی پرونده مخاطبان</span>
+                <span class="reset-tile-desc" id="lbl-rst-crm-desc" data-i18n="rstCrmDesc">حذف مشخصات CRM، یادداشت‌ها و برچسب‌ها</span>
+              </button>
+              <button type="button" class="reset-tile" data-action="sys:reset" data-scope="rules">
+                <span class="reset-tile-title" id="lbl-rst-rules" data-i18n="rstRules">پاکسازی رادار، ماکرو و FAQ</span>
+                <span class="reset-tile-desc" id="lbl-rst-rules-desc" data-i18n="rstRulesDesc">حذف کلمات دیده‌بان، ماکروها و قوانین پاسخ</span>
+              </button>
+              <button type="button" class="reset-tile" data-action="sys:reset" data-scope="logs">
+                <span class="reset-tile-title" id="lbl-rst-logs" data-i18n="rstLogs">پاکسازی لاگ‌های فعالیت</span>
+                <span class="reset-tile-desc" id="lbl-rst-logs-desc" data-i18n="rstLogsDesc">حذف تاریخچه رویدادهای ثبت‌شده سامانه</span>
+              </button>
+              <button type="button" class="reset-tile" data-action="sys:reset" data-scope="settings">
+                <span class="reset-tile-title" id="lbl-rst-settings" data-i18n="rstSettings">بازنشانی تنظیمات عمومی</span>
+                <span class="reset-tile-desc" id="lbl-rst-settings-desc" data-i18n="rstSettingsDesc">بازگشت تمامی کلیدها به مقادیر پیش‌فرض</span>
+              </button>
+              <button type="button" class="reset-tile reset-tile-critical" data-action="sys:reset" data-scope="all">
+                <span class="reset-tile-title" id="lbl-rst-all" data-i18n="rstAll">ریست فکتوری کامل</span>
+                <span class="reset-tile-desc" id="lbl-rst-all-desc" data-i18n="rstAllDesc">پاکسازی سراسری تمام بخش‌ها و بازنشانی کامل</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW 7: OWNER DEEP INSPECTOR & GRANULAR ACCESS -->
+        <!-- ============================================== -->
+        <section id="tab-owner" class="tab-pane"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Visual Macro Studio Modal -->
+  <div id="macro-studio-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+    <div class="modal-backdrop" data-action="macro:studio-close"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="studio-modal-title" class="modal-title" data-i18n="studioNewTitle">استودیوی ساخت ماکروی جدید</h3>
+        <button type="button" class="icon-btn" data-action="macro:studio-close" aria-label="بستن">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="studio-macro-id" value="">
+        <div class="form-two-col">
+          <div class="form-field">
+            <label for="studio-trigger" id="lbl-studio-trigger" data-i18n="studioTrigger">کلمه تریگر (شروع با !)</label>
+            <input type="text" id="studio-trigger" class="input-field mono" data-i18n-ph="studioTriggerPh" placeholder="!کارت یا !شبا" data-input="macro:preview">
+          </div>
+          <div class="form-field">
+            <label for="studio-title" id="lbl-studio-title" data-i18n="studioTitle">عنوان ماکرو</label>
+            <input type="text" id="studio-title" class="input-field" data-i18n-ph="studioTitlePh" placeholder="شماره کارت یا آدرس" data-input="macro:preview">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="studio-mediatype" id="lbl-studio-mediatype" data-i18n="studioMediatype">نوع محتوا</label>
+          <select id="studio-mediatype" class="select-field" data-change="macro:preview">
+            <option value="text">متن ساده (Text)</option>
+            <option value="photo">تصویر (Photo)</option>
+            <option value="document">سند یا فایل (Document)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="studio-content" id="lbl-studio-content" data-i18n="studioContent">متن پیام ماکرو</label>
+          <textarea id="studio-content" class="textarea-field" rows="4" data-i18n-ph="studioContentPh" placeholder="متن پیام که برای مشتری ارسال می‌شود..." data-input="macro:preview"></textarea>
+          <div class="var-hint-line" id="lbl-studio-vars-hint" data-i18n-html="studioVarsHint">متغیرهای پویا قابل استفاده: <code class="mono">{نام}</code> · <code class="mono">{تاریخ}</code> · <code class="mono">{ساعت}</code></div>
+        </div>
+
+        <div class="bubble-preview-box">
+          <div class="muted-meta" id="lbl-bubble-preview-title" data-i18n="bubblePreviewTitle">پیش‌نمایش زنده حباب پیام تلگرام</div>
+          <div class="tg-canvas">
+            <div class="tg-bubble">
+              <div class="tg-bubble-header" id="bubble-preview-header">شماره کارت بانکی</div>
+              <div class="tg-bubble-text" id="bubble-preview-text">...</div>
+              <div class="tg-bubble-meta mono">
+                <span id="bubble-preview-time">14:30</span>
+                <span>✓✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-subtle" data-action="macro:studio-close" id="btn-studio-cancel" data-i18n="btnCancel">انصراف</button>
+        <button type="button" class="btn btn-primary" id="btn-studio-save" data-i18n="btnSaveMacro" data-action="macro:studio-save">ذخیره ماکرو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Dossier Drawer (All per-customer bot buttons) -->
+  <div id="customer-detail-drawer" class="drawer-overlay" aria-hidden="true">
+    <div class="drawer-backdrop" data-action="drawer:close"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-name">
+      <div class="drawer-header">
+        <div>
+          <h3 id="drawer-name" class="drawer-title">نام مخاطب</h3>
+          <div class="muted-meta mono">
+            <span id="drawer-id">ID: 0</span>
+            <span id="drawer-username-wrap"></span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-action="drawer:close" aria-label="بستن پرونده">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Customer Stats Strip -->
+        <div class="drawer-stats">
+          <div class="drawer-stat">
+            <span class="drawer-stat-val mono" id="drawer-stat-msgs">0</span>
+            <span class="drawer-stat-lbl" id="lbl-dr-msgs" data-i18n="drMsgs">پیام‌ها</span>
+          </div>
+          <div class="drawer-stat">
+            <span class="drawer-stat-val mono" id="drawer-stat-edits">0</span>
+            <span class="drawer-stat-lbl" id="lbl-dr-edits" data-i18n="drEdits">ویرایش‌ها</span>
+          </div>
+          <div class="drawer-stat">
+            <span class="drawer-stat-val mono danger-text" id="drawer-stat-del">0</span>
+            <span class="drawer-stat-lbl" id="lbl-dr-del" data-i18n="drDel">حذف‌شده</span>
+          </div>
+          <div class="drawer-stat">
+            <span class="drawer-stat-val mono" id="drawer-stat-timed">0</span>
+            <span class="drawer-stat-lbl" id="lbl-dr-timed" data-i18n="drTimed">زمان‌دار</span>
+          </div>
+        </div>
+
+        <div class="drawer-section" id="drawer-bio-box" style="display: none;">
+          <div class="section-kicker" id="lbl-dr-bio" data-i18n="drBio">بیوگرافی تلگرام</div>
+          <div id="drawer-bio-text" class="bio-text"></div>
+        </div>
+
+        <!-- Behavior Analytics (Migrated from Bot Behavior Radar) -->
+        <div class="drawer-section" id="drawer-analytics-section">
+          <div class="section-kicker" id="lbl-dr-analytics" data-i18n="drAnalytics">تحلیل رفتارشناسی و الگوی فعالیت</div>
+          <div id="drawer-analytics-body" class="analytics-card"></div>
+        </div>
+
+        <!-- CRM Follow-Up Reminders (Migrated from Bot u_reminder) -->
+        <div class="drawer-section" id="drawer-reminders-section">
+          <div class="section-kicker" id="lbl-dr-reminders" data-i18n="drReminders">یادآورهای پیگیری CRM</div>
+          <div class="segmented-bar" id="seg-rem-preset">
+            <button type="button" class="seg-btn active" data-val="3600" data-action="drawer:rem-preset">+۱ ساعت</button>
+            <button type="button" class="seg-btn" data-val="10800" data-action="drawer:rem-preset">+۳ ساعت</button>
+            <button type="button" class="seg-btn" data-val="tomorrow" data-action="drawer:rem-preset">فردا ۹ صبح</button>
+            <button type="button" class="seg-btn" data-val="259200" data-action="drawer:rem-preset">+۳ روز</button>
+          </div>
+          <div class="form-inline-save">
+            <input type="text" id="drawer-reminder-input" data-i18n-ph="drRemPlaceholder" class="input-field" placeholder="موضوع یادآور پیگیری (مثلاً: پیگیری فاکتور)..." data-enter="drawer:rem-add">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-dr-add-rem" data-i18n="btnAddRem" data-action="drawer:rem-add">ثبت یادآور</button>
+          </div>
+          <div id="drawer-reminders-list" class="dossier-feed"></div>
+        </div>
+
+        <!-- CRM Pipeline Stage -->
+        <div class="drawer-section">
+          <label for="drawer-pipeline-select" class="section-kicker" id="lbl-dr-pipeline" data-i18n="drPipeline">مرحله پرونده (Pipeline Stage)</label>
+          <select id="drawer-pipeline-select" class="select-field" aria-label="مرحله پرونده مخاطب" data-change="drawer:pipeline">
+            <option value="new">مخاطب جدید</option>
+            <option value="active">در حال مذاکره / فعال</option>
+            <option value="pending_payment">در انتظار پرداخت</option>
+            <option value="followup">نیازمند پیگیری</option>
+            <option value="closed">تکمیل / بسته‌شده</option>
+          </select>
+        </div>
+
+        <!-- Per-Customer Power Toggles (mirrors u_panel buttons) -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-toggles" data-i18n="drToggles">تنظیمات اختصاصی این مخاطب</div>
+          <div class="drawer-toggles">
+            <div class="switch-row compact">
+              <span class="switch-title" id="lbl-dr-vip" data-i18n="drVip">وضعیت مشتری ویژه (VIP)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="drawer-toggle-vip" aria-label="وضعیت VIP" data-change="drawer:toggle" data-field="toggleVip">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="switch-row compact">
+              <span class="switch-title" id="lbl-dr-mute" data-i18n="drMute">بی‌صدا / نادیده‌گرفتن (Mute)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="drawer-toggle-ignore" aria-label="بی‌صدا کردن مخاطب" data-change="drawer:toggle" data-field="toggleIgnore">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="switch-row compact">
+              <span class="switch-title" id="lbl-dr-mirror" data-i18n="drMirror">حالت آینه‌ای زنده (Mirror Mode)</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="drawer-toggle-mirror" aria-label="حالت آینه‌ای" data-change="drawer:toggle" data-field="toggleMirror">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="switch-row compact">
+              <span class="switch-title" id="lbl-dr-shield" data-i18n="drShield">سپر ضدحذف اختصاصی</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="drawer-toggle-shield" aria-label="سپر ضدحذف اختصاصی" data-change="drawer:toggle" data-field="toggleAntiWipe">
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Customer Retention -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-retention" data-i18n="drRetention">ماندگاری اختصاصی پیام‌ها</div>
+          <div class="segmented-bar" id="drawer-seg-retention">
+            <button type="button" class="seg-btn" data-val="null" data-action="drawer:retention">پیش‌فرض</button>
+            <button type="button" class="seg-btn" data-val="0" data-action="drawer:retention">دائمی</button>
+            <button type="button" class="seg-btn" data-val="7" data-action="drawer:retention">7 روز</button>
+            <button type="button" class="seg-btn" data-val="30" data-action="drawer:retention">30 روز</button>
+          </div>
+        </div>
+
+        <!-- Tags Editor (Inline — no browser prompt!) -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-tags" data-i18n="drTags">برچسب‌های پرونده</div>
+          <div class="form-inline-save">
+            <input type="text" id="drawer-tag-input" data-i18n-ph="drTagPlaceholder" class="input-field" placeholder="افزودن برچسب جدید (مثلاً: تسویه، عمده)..." data-enter="drawer:tag-add">
+            <button type="button" class="btn btn-subtle btn-sm" data-action="drawer:tag-add" id="btn-dr-add-tag" data-i18n="btnAdd">افزودن</button>
+          </div>
+          <div id="drawer-tags-container" class="tag-flow"></div>
+        </div>
+
+        <!-- Direct Reply to Customer (with optional Self-Destruct Timer) -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-direct-reply" data-i18n="drDirectReply">ارسال پیام مستقیم به مخاطب</div>
+          <div class="form-inline-save" style="flex-wrap: wrap;">
+            <input type="text" id="drawer-reply-input" data-i18n-ph="drDirectReplyPh" class="input-field" style="flex: 1 1 200px;" placeholder="متن پیام مستقیم به این مخاطب..." data-enter="drawer:send-reply">
+            <select id="drawer-reply-ttl" class="select-field" aria-label="تایمر حذف خودکار" style="flex: 0 1 140px;">
+              <option value="0">ارسال عادی</option>
+              <option value="10">⏳ ۱۰ ثانیه</option>
+              <option value="30">⏳ ۳۰ ثانیه</option>
+              <option value="60">⏳ ۱ دقیقه</option>
+              <option value="300">⏳ ۵ دقیقه</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" data-action="drawer:send-reply" id="btn-dr-send-reply" data-i18n="drSendReply">ارسال پیام</button>
+          </div>
+        </div>
+
+        <!-- Quick Send Macro to Customer (mirrors u_reply / u_send_macro) -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-quick-macro" data-i18n="drQuickMacro">ارسال سریع ماکرو به مخاطب</div>
+          <div class="form-inline-save">
+            <select id="drawer-macro-select" class="select-field" aria-label="انتخاب ماکرو"></select>
+            <button type="button" class="btn btn-subtle btn-sm" data-action="drawer:send-macro" id="btn-dr-send-macro" data-i18n="drSendMacro">ارسال</button>
+          </div>
+        </div>
+
+        <!-- Owner / Admin Technical Details & Connection Assignment -->
+        <div class="drawer-section" id="drawer-tech-section" style="display: none;">
+          <div class="section-kicker" id="lbl-dr-tech" data-i18n="drTechTitle">جزئیات فنی پرونده و اتصال بیزینس</div>
+          <div id="drawer-tech-grid" class="drawer-tech-grid"></div>
+          <div class="form-inline-save" id="drawer-conn-assign-row" style="margin-top: 8px; display: none;">
+            <select id="drawer-conn-select" class="select-field mono" aria-label="انتخاب اتصال بیزینس مخاطب"></select>
+            <button type="button" class="btn btn-subtle btn-sm" data-action="drawer:save-conn" data-i18n="drSaveConn">ثبت اتصال</button>
+          </div>
+        </div>
+
+        <!-- Notes Editor -->
+        <div class="drawer-section">
+          <label for="drawer-notes-input" class="section-kicker" id="lbl-dr-notes" data-i18n="drNotes">یادداشت‌های پرونده</label>
+          <textarea id="drawer-notes-input" data-i18n-ph="drNotesPlaceholder" class="textarea-field" rows="3" placeholder="یادداشت داخلی درباره این مخاطب..."></textarea>
+        </div>
+
+        <!-- Archived, Edited & Deleted Messages Feed -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-history" data-i18n="drHistory">تاریخچه پیام‌های بایگانی، ویرایش و حذف‌شده</div>
+          <div class="segmented-bar" style="margin-bottom: 10px;">
+            <button type="button" class="seg-btn active" id="seg-drawer-messages" data-action="drawer:feed-mode" data-mode="messages" data-i18n="drTabMsgs">💬 پیام‌ها</button>
+            <button type="button" class="seg-btn" id="seg-drawer-timeline" data-action="drawer:feed-mode" data-mode="timeline" data-i18n="drTabTimeline">🧭 تایم‌لاین کامل</button>
+          </div>
+          <div id="drawer-messages-feed" class="dossier-feed"></div>
+        </div>
+
+        <!-- Identity Change History -->
+        <div class="drawer-section">
+          <div class="section-kicker" id="lbl-dr-identity" data-i18n="drIdentity">سابقه تغییرات هویتی (نام، یوزرنیم، بیو)</div>
+          <div id="drawer-identity-feed" class="dossier-feed"></div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-primary" data-action="drawer:save-notes" id="btn-dr-save-notes" data-i18n="drSaveNotes">ذخیره یادداشت</button>
+        <button type="button" class="btn btn-subtle" data-action="drawer:open-vault" id="btn-dr-vault" data-i18n="drOpenVault">🗄️ گالری فایل‌ها</button>
+        <button type="button" class="btn btn-subtle" data-action="drawer:export-html" id="btn-dr-export-html" data-i18n="btnExportHtml">خروجی HTML چت</button>
+        <button type="button" class="btn btn-subtle" data-action="drawer:pv-backup" id="btn-dr-pv-backup" style="display: none;" data-i18n="drPvBackup">📦 بک‌آپ PV به گروه</button>
+        <a id="drawer-open-chat-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-subtle" data-i18n="drOpenChat">چت در تلگرام</a>
+        <button type="button" class="btn btn-outline-danger" data-action="drawer:purge" id="btn-dr-purge" data-i18n="drPurge">پاکسازی تاریخچه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic In-App Confirmation Modal (Replaces window.confirm) -->
+  <div id="confirm-modal" class="modal-overlay" style="display: none;" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-backdrop" data-action="shell:confirm-close"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title" class="modal-title" data-i18n="confirmTitle">تایید عملیات</h3>
+        <button type="button" class="icon-btn" data-action="shell:confirm-close" aria-label="بستن">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-desc" class="confirm-desc"></p>
+        <input type="text" id="confirm-danger-input" class="input-field" style="display: none; margin-top: 10px;" data-i18n-ph="confirmDangerPh" placeholder="برای تأیید بنویسید: DELETE" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-subtle" data-action="shell:confirm-close" id="confirm-btn-cancel" data-i18n="btnCancel">انصراف</button>
+        <button type="button" class="btn btn-danger" id="confirm-btn-ok" data-action="shell:confirm-ok" data-i18n="confirmOk">تایید و اجرا</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault Media Preview Modal -->
+  <div id="vault-preview-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Vault media preview">
+    <div class="modal-backdrop" data-action="archive:vault-close"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="vault-preview-title" class="modal-title" data-i18n="vaultPreviewTitle">پیش‌نمایش رسانه</h3>
+        <button type="button" class="icon-btn" data-action="archive:vault-close" aria-label="بستن">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="vault-preview-body" class="vault-preview-body"></div>
+        <div id="vault-lightbox-nav" class="lightbox-nav-bar" style="display: none;">
+          <button type="button" class="btn btn-subtle btn-sm" id="btn-lb-prev" data-action="archive:vault-nav" data-delta="-1" data-i18n="lbPrev">◀️ قبلی</button>
+          <span id="vault-lightbox-counter" class="muted-meta mono">1 / 1</span>
+          <div class="crm-row-actions">
+            <a id="btn-lb-download" href="#" download class="btn btn-subtle btn-sm" style="display: none;" data-i18n="lbDownload">⬇️ دانلود</a>
+            <button type="button" class="btn btn-subtle btn-sm" id="btn-lb-next" data-action="archive:vault-nav" data-delta="1" data-i18n="lbNext">بعدی ▶️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div id="command-palette-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-backdrop" data-action="shell:palette-close"></div>
+    <div class="modal-dialog palette-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="paletteTitle">جستجوی سریع</h3>
+        <button type="button" class="icon-btn" data-action="shell:palette-close" aria-label="بستن">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="palette-input" class="input-field" data-i18n-ph="palettePh" placeholder="جستجوی نام مخاطب، شناسه، ماکرو یا بخش وب..." data-input="shell:palette-input" autocomplete="off">
+        <div id="palette-results" class="palette-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="pro-toast" class="pro-toast" role="status" aria-live="polite"></div>
+
+  <!-- APP_JS -->
+</body>
+</html>
